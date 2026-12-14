@@ -89,7 +89,8 @@ export default function Portfolio({ portfolio }) {
     if (!track) return;
 
     const card = track.querySelector("[data-carousel-card]");
-    const gap = Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    const gap =
+      Number.parseFloat(window.getComputedStyle(track).columnGap) || 0;
     const step = card ? card.getBoundingClientRect().width + gap : 320;
     const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
 
@@ -110,7 +111,10 @@ export default function Portfolio({ portfolio }) {
   }, [isPaused, scrollByCard]);
 
   return (
-    <section id="portfolio" className="scroll-mt-10 relative bg-white py-4 dark:bg-black">
+    <section
+      id="portfolio"
+      className="scroll-mt-10 relative bg-white py-4 dark:bg-black"
+    >
       <NavRoutes pass="Portfolio" className="ml-3" />
       <H1Prop pass="Check out my featured projects" />
 
@@ -155,42 +159,65 @@ export default function Portfolio({ portfolio }) {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onFocusCapture={() => setIsPaused(true)}
-          onPointerDown={()=>setIsPaused(true)}
-          onWheel={()=>setIsPaused(true)}
-          onTouchStart={()=>setIsPaused(true)}
+          onPointerDown={() => setIsPaused(true)}
+          onWheel={() => setIsPaused(true)}
+          onTouchStart={() => setIsPaused(true)}
           onBlurCapture={(event) => {
-            if (!event.currentTarget.contains(event.relatedTarget)) setIsPaused(false);
+            if (!event.currentTarget.contains(event.relatedTarget))
+              setIsPaused(false);
           }}
         >
-        {portfolio.map((e, idx) => (
-          <article
-            key={e.id ?? idx}
-            data-carousel-card
-            className="snap-start shrink-0 w-72 sm:w-80 md:w-96 bg-purple-700 border-purple-100 rounded-2xl shadow-sm flex-col justify-between"
-          >
-            <div className="w-full md:h-70 h-45 flex">
-              <img
-                src={e.poster}
-                alt={e.label}
-                className="rounded-t-xl w-full"
-              />
-            </div>
-            <div className="flex justify-between p-4">
-              <div>
-                <p className="text-lg font-bold ">{e.label}</p>
-                <p className="text-sm text-stone-300 leading-relaxed">{e.info}</p>
+          {/* check portfoliocomp.jsx in src/landingPage/Components */}
+          {portfolio.map((e, idx) => (
+            <article
+              key={e.id ?? idx}
+              data-carousel-card
+              className="snap-start shrink-0 w-72 sm:w-80 md:w-96 bg-purple-700 border-purple-100 rounded-2xl shadow-sm flex-col justify-between"
+            >
+              <div className="w-full md:h-70 h-50 flex">
+                <img
+                  src={e.poster}
+                  alt={e.label}
+                  className="rounded-t-xl w-full"
+                />
               </div>
-              <a
-                href={e.link}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View ${e.label}`}
-              >
-                <IoArrowForwardCircleOutline className="text-3xl" />
-              </a>
-            </div>
-          </article>
-        ))}
+              <div className="flex justify-between px-4 py-2">
+                <div>
+                  <p className="text-lg font-bold text-[#FFFFFF]">{e.label}</p>
+                  <p className="text-sm text-stone-300 leading-relaxed">
+                    {e.info}
+                  </p>
+                  <h4 className="text-[14px] font-bold text-[#ede9fe] mt-1.5">
+                    My Contributions
+                  </h4>
+                  {e.contributions.map((q, idx) => (
+                    <li key={idx} className="text-[12px] text-white/90 ">
+                      {q}
+                    </li>
+                  ))}
+
+                  <h4 className="text-[14px] font-bold text-[#ede9fe] my-1.5">
+                    Technologies used
+                  </h4>
+                  <div className="flex gap-2 text-xs flex-wrap items-center justify-center cursor-default">
+                    {e.technologies.map((q, idx) => (
+                    
+                      <p key={idx} className="bg-[#ede9fe] text-[#5b21b6] px-1.5 py-1.5 rounded-full font-medium hover:border-2 hover:border-purple-500">{q}</p>
+             
+                  ))}
+                  </div>
+                </div>
+                <a
+                  href={e.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${e.label}`}
+                >
+                  <IoArrowForwardCircleOutline className="text-3xl text-white" />
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

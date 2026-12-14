@@ -7,7 +7,7 @@ import NavRoutes from "../LandingPageUI/props/navRoutes";
 
 export default function Resume() {
   return (
-    <section id="resume" className="scroll-mt-10 min-w-0 bg-slate-50 py-2 dark:bg-slate-900">
+    <section id="resume" className="scroll-mt-12 min-w-0 bg-slate-50 py-2 dark:bg-slate-900">
       <NavRoutes pass="Resume" className="ml-3" />
       <H1Prop pass="Education and practical experience" />
 

@@ -27,7 +27,7 @@ export default function AboutMe() {
 
       <SubAbout />
 
-      <article className="md:text-[16px] text-[13px] space-y-1.5 font-serif bg-linear-to-r from-purple-100 via-pink-200 to-purple-200 rounded-tl-full rounded-br-full py-4 md:px-6 px-3 text-purple-500">
+      <article className="md:text-[16px] text-[14.5px] space-y-1.5 font-serif bg-linear-to-r from-purple-100 via-pink-200 to-purple-200 rounded-tl-full rounded-br-full py-4 md:px-6 px-3 text-purple-500">
         <p>
           I'm a Frontend Developer passionate about building responsive,
           user-friendly, and visually engaging web experiences.
@@ -53,7 +53,7 @@ export default function AboutMe() {
           opportunity to build something better.
         </p>
 
-        <div className="flex flex-wrap md:text-[14px] sm:text-[12px] text-[10px]  justify-center items-center md:gap-6 gap-3 mt-10">
+        <div className="flex flex-wrap text-[14px]  justify-center items-center md:gap-6 gap-3 mt-10">
           <div className="flex gap-2 items-center p-2 rounded-s-2xl bg-purple-50 hover:bg-purple-100 shadow-[inset_0_5px_30px_rgba(0,0,0,0.08)] transition active:translate-y-0.5 active:scale-95 active:bg-purple-100 duration-150 ease-out dark:bg-stone-950">
             <MdEmail className="text-purple-400  text-text-[14px] md:text-2xl" />
 

@@ -144,7 +144,7 @@ export default function Contact() {
     },
 
     {
-      label: "A few words",
+      label: "Your Message",
       labelName: "message",
     },
   ];
