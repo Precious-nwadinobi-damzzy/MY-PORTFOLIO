@@ -1,11 +1,11 @@
-import React from "react";
 import Portfolio from "../landingPageSections/portfolio";
 
 export default function PortfolioComp() {
   const portfolio = [
     {
       id: 1,
-      link: "https://github.com/Precious-nwadinobi-damzzy/CareConnect-App-with-react",
+      sourceCode: "https://github.com/Precious-nwadinobi-damzzy/CareConnect-App-with-react",
+      link: "",
       poster: "/careKonectSS.png",
       label: "Care Konect App",
       info: "A healthcare web application developed as a collaborative class project.",
@@ -17,7 +17,8 @@ export default function PortfolioComp() {
     },
     {
       id: 2,
-      link: "https://github.com/davidcoder123/abia-shuttle",
+      sourceCode: "https://github.com/davidcoder123/abia-shuttle",
+      link: "https://abia-shuttle.netlify.app/",
       poster: "/firstLandingPage.jpg",
       label: "Abia Shuttle App",
       info: " A transportation web application designed to provide accessible shuttle services.",
@@ -29,7 +30,8 @@ export default function PortfolioComp() {
     },
     {
       id: 3,
-      link: "https://github.com/Precious-nwadinobi-damzzy/First-assignment-with-Sir-Chibuzo",
+      sourceCode: "https://github.com/Precious-nwadinobi-damzzy/First-assignment-with-Sir-Chibuzo",
+      link: "",
       poster: "/othaFooterSS.png",
       label: "OTHA Clone",
       info: "A replica of an existing business website, built as a practical frontend learning project.",
@@ -41,7 +43,8 @@ export default function PortfolioComp() {
     },
     {
       id: 4,
-      link: "https://github.com/Precious-nwadinobi-damzzy/Catering-app",
+      sourceCode: "https://github.com/Precious-nwadinobi-damzzy/Catering-app",
+      link: "",
       poster: "/hamburger.jpg",
       label: "Catering Website",
       info: "A static catering business website built to practise HTML and CSS fundamentals.",

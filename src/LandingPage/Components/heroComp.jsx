@@ -1,22 +1,20 @@
-import React, { Children } from "react";
-
 export default function HeroComp({ img, opacity, children, onImageLoad }) {
   return (
-    <div className="relative w-full min-h-[85vh] rounded-3xl overflow-hidden flex items-center bg-[#0F0E17]">
+    <div className="relative flex min-h-[calc(100svh-3.5rem)] w-full items-end overflow-hidden rounded-b-3xl bg-[#0F0E17] sm:min-h-[76vh] sm:items-center lg:min-h-[85vh]">
       <img
         src={img}
-        alt="hero image"
+        alt=""
         onLoad={onImageLoad}
         onError={onImageLoad}
         fetchPriority="high"
         decoding="async"
-        className="absolute h-full w-full object-cover object-right"
+        className="absolute size-full object-cover object-[center_22%] sm:object-center lg:object-[center_38%]"
       />
 
       <div className={`${opacity} inset-0 absolute rounded-t-2xl`} />
 
-      <div className="relative z-10 w-full max-w-6xl mx-auto px-2 sm:px-6 md:px-12 py-16">
-        <div className="max-w-lg text-left text-purple-200 font-bold">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-8 pt-20 sm:px-6 sm:py-16 md:px-12 lg:py-20">
+        <div className="max-w-lg text-left font-bold text-purple-100">
           {children}
         </div>
       </div>

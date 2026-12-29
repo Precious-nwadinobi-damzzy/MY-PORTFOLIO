@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState, useEffect } from "react";
+import { useLayoutEffect, useRef, useState, useEffect } from "react";
 import MobileNav from "../Components/mobileNav";
 import { useMyTheme } from "../../components/theme/ThemeProvider";
 import { LuFlashlight, LuFlashlightOff } from "react-icons/lu";
@@ -75,9 +75,9 @@ export default function Header() {
 
   return (
     <header
-      className={`flex justify-between p-1 items-center text-[14px] font-mono sticky z-50 top-0 bg-gray-100 dark:bg-[#0F1123]/80 transition-all duration-300 backdrop:blur-md ${isScrolled ? "shadow-[0_8px_6px_-6px_rgba(0,0,0,0.2)] border-b border-b-white dark:shadow-black/40 dark:border-b dark:border-white/15" : "shadow-none"} `}
+      className={`sticky top-0 z-50 flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 p-2 text-sm backdrop-blur-md transition-all duration-300 ${isScrolled ? "shadow-[0_4px_6px_-4px_rgba(0,0,0,0.15)]" : "shadow-none"}`}
     >
-      <nav className="max-w-7xl px-6 md:flex items-center justify-between gap-8 hidden text-purple-600 dark:text-purple-100">
+      <nav aria-label="Main navigation" className="hidden items-center justify-between gap-5 text-sm text-[var(--primary)] md:flex lg:gap-7">
         {navs.map((e, idx) => (
           <a
             key={idx}
@@ -85,7 +85,8 @@ export default function Header() {
             onClick={() => {
               setIsActive(idx);
             }}
-            className={` hover:bg-purple-600 hover:-translate-y-1  duration-300 active:scale-95 active:translate-y-0.5 transition-discrete hover:px-2 px-2  hover:rounded-full hover:text-white  ${isActive === idx ? "bg-purple-600 rounded-full text-white" : ""}`}
+            aria-current={isActive === idx ? "location" : undefined}
+            className={`inline-flex min-h-10 items-center rounded-full px-3 transition duration-200 hover:bg-[var(--subtle-purple)] hover:text-[var(--primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${isActive === idx ? "bg-[var(--subtle-purple)] font-semibold" : ""}`}
           >
             {e.nav}
           </a>
@@ -112,7 +113,7 @@ export default function Header() {
             myTheme === "dark" ? "Switch to light mode" : "Switch to dark mode"
           }
           aria-pressed={myTheme === "dark"}
-          className="group relative z-50 inline-flex size-7 sm:size-10 md:size-11 shrink-0 items-center justify-center rounded-full border border-purple-300/50 bg-white/80 text-purple-700 shadow-sm active:translate-y-0.5 active:scale-95  transition duration-300 hover:scale-105 hover:bg-purple-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 dark:hover:text-white dark:border-purple-200/20 dark:text-purple-300 dark:hover:bg-white/15 dark:border-none dark:bg-white/5 dark:items-end dark:-mb-1"
+          className="group relative z-50 inline-flex size-7 sm:size-10 md:size-11 shrink-0 items-center justify-center rounded-full border border-purple-300/50 bg-white/80 text-[var(--heading)] shadow-sm active:translate-y-0.5 active:scale-95  transition duration-300 hover:scale-105 hover:bg-purple-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-400 dark:border-purple-200/20 dark:hover:bg-white/15 dark:border-none dark:bg-white/5 dark:items-end dark:-mb-1"
         >
           {myTheme === "dark" ? (
             <LuFlashlightOff
@@ -127,9 +128,7 @@ export default function Header() {
           )}
         </button>
 
-        <div className="hidden w-25 justify-center rounded-3xl bg-purple-600 p-2 text-white transition hover:bg-purple-800 active:translate-y-0.5 active:scale-95 duration-150 ease-out cursor-pointer select-none md:flex">
-          <a href="#contact">Let's Talk</a>
-        </div>
+        <a href="#contact" className="brand-button hidden min-h-10 px-4 md:inline-flex ">Let&apos;s Talk</a>
 
         <MobileNav onMenuOpenChange={setIsMenuOpen} />
       </div>

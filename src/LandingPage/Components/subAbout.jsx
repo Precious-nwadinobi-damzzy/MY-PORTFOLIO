@@ -1,4 +1,3 @@
-import React from "react";
 import { IoPersonOutline } from "react-icons/io5";
 import { BsEmojiSmile } from "react-icons/bs";
 import { LiaMedalSolid } from "react-icons/lia";
@@ -27,12 +26,12 @@ export default function SubAbout() {
       p: "Organisations Served",
     },
   ];
-  return <section className={`grid md:grid-cols-4 grid-cols-2 space-y-3 space-x-3 font-bold bg-purple-50 md:divide-x divide-pink-300 rounded-2xl pt-2 dark:bg-gray-900 `}>
+  return <section className="grid grid-cols-2 gap-y-4 rounded-2xl border border-[var(--border)] bg-[var(--secondary)] p-4 font-bold sm:grid-cols-4 sm:divide-x sm:divide-[var(--border)] sm:py-5">
     {divs.map((e, idx)=>
-    <div key={idx} className={` flex flex-col flex-wrap items-center justify-center md:px-6 px-1 ${idx % 2 === 0 ? "border-r border-pink-300" : ""}`}>
-        <div className="md:text-3xl sm:text-2xl text-xl text-purple-500">{e.icon}</div>
-        <h2 className="md:text-4xl sm:text-3xl text-2xl text-purple-300">{e.total}</h2>
-        <p className="md:text-[13px] sm:text-[12px] text-[10px] font-medium">{e.p}</p>
+    <div key={idx} className="flex min-w-0 flex-col items-center justify-center px-1 text-center sm:px-3">
+        <div className="text-xl text-[var(--primary)] sm:text-2xl">{e.icon}</div>
+        <h2 className="text-2xl text-[var(--primary)] sm:text-3xl">{e.total}</h2>
+        <p className="text-[11px] font-medium leading-4 text-[var(--muted-foreground)] sm:text-xs">{e.p}</p>
     </div>
     )}
   </section>;

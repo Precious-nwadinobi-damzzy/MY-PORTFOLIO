@@ -1,4 +1,3 @@
-import React from "react";
 import { MdDevices } from "react-icons/md";
 import { FaCode, FaSitemap } from "react-icons/fa";
 import { TbWorldWww } from "react-icons/tb";
@@ -45,19 +44,19 @@ export default function ResumeCompetenceComp() {
   ];
   return (
     <section className="min-w-0">
-      <h3 className="ml-2 w-fit max-w-full rounded-2xl px-2 text-[13px] font-semibold text-purple-500 shadow sm:ml-4">CORE CAPABILITIES</h3>
+      <h3 className="mb-2 ml-2 w-fit max-w-full rounded-full border border-[var(--border)] bg-[var(--secondary)] px-3 py-1 text-xs font-semibold text-[var(--primary)] sm:ml-0">CORE CAPABILITIES</h3>
 
       <div className="grid min-w-0 grid-cols-1 gap-x-2 gap-y-3 sm:p-2 sm:grid-cols-2">
-        {competence.map((e, idx) => (
+        {competence.map((e) => (
           <div
-            key={idx}
-            className={`flex min-w-0 items-start gap-3 p-2 text-purple-500 ${idx % 2 === 0 ? "sm:border-r sm:border-r-pink-200 sm:dark:border-r-purple-300" : ""}`}
+            key={e.label}
+            className="surface-card flex min-w-0 items-start gap-3 p-3 text-[var(--primary)]"
           >
             <div className="shrink-0 text-2xl sm:text-3xl">{e.icon}</div>
 
             <div className="min-w-0">
-              <h3 className="break-word font-semibold sm:text-lg text-sm">{e.label}</h3>
-              <p className="break-word text-xs text-purple-400 sm:text-sm">{e.info}</p>
+              <h3 className="break-words text-sm font-semibold text-[var(--foreground)] sm:text-base">{e.label}</h3>
+              <p className="break-words text-xs leading-5 text-[var(--body-text)] sm:text-sm">{e.info}</p>
             </div>
           </div>
         ))}

@@ -1,4 +1,3 @@
-import React from "react";
 import {
   FaHtml5,
   FaReact,
@@ -12,133 +11,69 @@ import { BsCss } from "react-icons/bs";
 import { TbBrandTailwind } from "react-icons/tb";
 import { VscVscode } from "react-icons/vsc";
 
+const groups = [
+  {
+    title: "Languages",
+    tools: [
+      [<FaHtml5 />, "HTML5"],
+      [<IoLogoJavascript />, "JavaScript"],
+    ],
+  },
+  {
+    title: "Version control",
+    tools: [
+      [<FaGit />, "Git"],
+      [<FaGithub />, "GitHub"],
+    ],
+  },
+  {
+    title: "Frameworks and styling",
+    tools: [
+      [<FaReact />, "React"],
+      [<BsCss />, "CSS"],
+      [<TbBrandTailwind />, "Tailwind CSS"],
+    ],
+  },
+  {
+    title: "Development and design tools",
+    tools: [
+      [<VscVscode />, "VS Code"],
+      [<FaChrome />, "Chrome DevTools"],
+      [<FaFigma />, "Figma"],
+    ],
+  },
+];
+
 export default function ResumeToolsComp() {
-  const tools = [
-    // language
-    {
-      icon: <FaHtml5 />,
-      label: "HTML5",
-    },
-
-    {
-      icon: <IoLogoJavascript />,
-      label: "JavaScript",
-    },
-
-    // Frameworks and Styling
-    {
-      icon: <BsCss />,
-      label: "CSS",
-    },
-
-    {
-      icon: <TbBrandTailwind />,
-      label: "Tailwind CSS",
-    },
-
-    {
-      icon: <FaReact />,
-      label: "React",
-    },
-
-    // Version control
-    {
-      icon: <FaGit />,
-      label: "Git",
-    },
-
-    {
-      icon: <FaGithub />,
-      label: "GitHub",
-    },
-
-    // Dev Tools
-
-    {
-      icon: <VscVscode />,
-      label: "VSCode",
-    },
-
-    {
-      icon: <FaChrome />,
-      label: "Chrome Dev Tools",
-    },
-    {
-      icon: <FaFigma />,
-      label: "Figma",
-    },
-  ];
-
   return (
     <section className="min-w-0 py-2">
-      <h4 className="font-semibold text-purple-100 px-2 bg-purple-400 rounded-t-2xl border dark:border-white/20 border-purple-500/40 dark:hover:border-purple-500/40 transition text-[12px] sm:text-lg">
+      <h3 className="rounded-t-2xl border border-[var(--border)] bg-[var(--secondary)] px-4 py-3 text-sm font-semibold text-[var(--heading)] sm:text-base">
         TOOLS AND TECHNOLOGY
-      </h4>
-
-      <div className="space-y-6 bg-purple-200 py-2 px-4 rounded-b-2xl dark:bg-purple-900 content-start border dark:border-white/20 border-purple-500/40 dark:hover:border-purple-500/60  transition">
-        {/* THis is the container holding two containers at a time */}
-        <div className="sm:flex gap-6 items-center sm:flex-row md:block lg:flex md:space-y-3 space-y-6">
-
-            
-            <div>
-            <p className="resumeToolsCategory">Language</p>
-        <div className="flex flex-wrap gap-x-4 gap-y-3">
-          {tools.slice(0, 2).map((e, idx) => (
-            <div key={idx} className="resumeToolsKey">
-              <div className="resumeToolsKeyIcon">
-                {e.icon}
-              </div>
-              <p>{e.label}</p>
+      </h3>
+      <div className="surface-card surface-card-joined grid gap-5 p-4 sm:grid-cols-2">
+        {groups.map((group) => (
+          <div key={group.title} className="min-w-0">
+            <h4 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+              {group.title}
+            </h4>
+            <div className="grid grid-cols-1 gap-2">
+              {group.tools.map(([icon, label]) => (
+                <div
+                  key={label}
+                  className="flex min-h-11 min-w-0 items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--secondary)] px-3 text-sm text-[var(--foreground)]"
+                >
+                  <span
+                    className="flex size-7 shrink-0 items-center justify-center rounded-md bg-[var(--subtle-purple)] text-base text-[var(--primary)]"
+                    aria-hidden="true"
+                  >
+                    {icon}
+                  </span>
+                  <span className="truncate">{label}</span>
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
-        </div>
-
-        <div>
-            <p className="resumeToolsCategory">Frameworks and Styling</p>
-        <div className="flex flex-wrap gap-x-4 gap-y-3">
-          {tools.slice(2, 5).map((e, idx) => (
-            <div key={idx} className="resumeToolsKey">
-              <div className="resumeToolsKeyIcon">
-                {e.icon}
-              </div>
-              <p>{e.label}</p>
-            </div>
-          ))}
-        </div>
-        </div>
-        </div>
-
-         {/* THis is the container holding tow containers at a time */}
-        <div className="sm:flex gap-20 items-center sm:flex-row lg:flex md:block md:space-y-3 space-y-6">
-            <div>
-            <p className="resumeToolsCategory">Version Control</p>
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
-          {tools.slice(5, 7).map((e, idx) => (
-            <div key={idx} className="resumeToolsKey">
-              <div className="resumeToolsKeyIcon">
-                {e.icon}
-              </div>
-              <p>{e.label}</p>
-            </div>
-          ))}
-        </div>
-        </div>
-
-        <div>
-            <p className="resumeToolsCategory">Dev Tools</p>
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
-          {tools.slice(7, 10).map((e, idx) => (
-            <div key={idx} className="resumeToolsKey">
-              <div className="resumeToolsKeyIcon">
-                {e.icon}
-              </div>
-              <p>{e.label}</p>
-            </div>
-          ))}
-        </div>
-        </div>
-        </div>
+          </div>
+        ))}
       </div>
     </section>
   );

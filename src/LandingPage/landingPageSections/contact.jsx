@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import emailjs from "@emailjs/browser";
 import H1Prop from "../LandingPageUI/props/h1Prop";
 import { toast } from "@/components/ui/toast";
@@ -152,13 +152,13 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="scroll-mt-10 p-3 bg-white dark:bg-slate-950"
+      className="portfolio-section scroll-mt-10"
     >
       <NavRoutes pass="Contact" />
       <H1Prop pass="Let's make something awesome together!" />
 
       <form
-        className="mt-4"
+        className="surface-card mx-auto mt-5 max-w-4xl p-4 sm:p-6"
         onSubmit={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -166,7 +166,7 @@ export default function Contact() {
         }}
       >
         <FieldGroup>
-          <Field className="sm:grid grid-cols-2 space-y-2 sm:space-y-4 ">
+          <Field className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
             {field.map((e, idx) => {
               const lastChild = idx === field.length - 1;
               const uniqueId = `field-${e.labelName}`;
@@ -185,11 +185,11 @@ export default function Contact() {
                     return (
                       <div
                         key={idx}
-                        className={`${lastChild ? "col-span-2" : ""}`}
+                        className={`min-w-0 space-y-1.5 ${lastChild ? "sm:col-span-2" : ""}`}
                       >
                         <FieldLabel
                           htmlFor={uniqueId}
-                          className={` ${hasError ? " text-red-500" : "text-black dark:text-white"} ${hasError && idx == 1 ? "text-red-500" : ""}`}
+                          className={`text-sm font-medium ${hasError ? "text-[var(--destructive)]" : "text-[var(--foreground)]"}`}
                         >
                           {idx === 1 ? `${e.label} ` : `${e.label} *`}
                         </FieldLabel>
@@ -205,10 +205,7 @@ export default function Contact() {
                             aria-invalid={hasError}
                             // autoComplete="off"
                             placeholder={e.label}
-                            className={` dark:text-slate-100 text-[13px] px-4 py-3 text-slate-900 w-full bg-slate-50 border-slate-300
-                             aria-invalid:ring-0 aria-invalid:focus-visible:border-red-500 aria-invalid:focus-visible:ring-2 
-                              aria-invalid:focus-visible:bg-red-50 dark:aria-invalid:bg-red-950
-                              aria-invalid:focus-visible:ring-red-500/30 ${hasError ? "border-red-500" : "text-black"}`}
+                            className={`portfolio-field min-h-11 w-full ${hasError ? "border-[var(--destructive)]" : ""}`}
                           />
                         ) : (
                           <Textarea
@@ -222,12 +219,11 @@ export default function Contact() {
                             aria-invalid={hasError}
                             placeholder={e.label}
                             rows={4}
-                            className={`dark:text-slate-100 resize-none w-full px-4 bg-slate-50 border-slate-300 aria-invalid:ring-0 aria-invalid:focus-visible:border-red-500 aria-invalid:focus-visible:ring-3 aria-invalid:focus-visible:ring-red-500/30
-                               aria-invalid:focus-visible:bg-red-50 dark:aria-invalid:bg-red-950 ${hasError ? "border-red-500" : "text-black"}`}
+                            className={`portfolio-field min-h-32 w-full resize-y ${hasError ? "border-[var(--destructive)]" : ""}`}
                           />
                         )}
                         {hasError && (
-                          <span className="text-[11px] text-red-500 block whitespace-pre-line">
+                          <span className="block whitespace-pre-line text-xs leading-5 text-[var(--destructive)]" role="alert">
                             {[
                               ...new Set(
                                 input.state.meta.errors
@@ -252,7 +248,7 @@ export default function Contact() {
 
           <Button
             variant="outline"
-            className="dark:bg-purple-600 bg-purple-600 hover:bg-purple-800 dark:hover:bg-purple-800 hover:text-white w-fit m-auto flex justify-center text-purple-50"
+            className="brand-button mx-auto mt-1 w-full sm:w-fit"
             type="submit"
             disabled={isSending}
           >

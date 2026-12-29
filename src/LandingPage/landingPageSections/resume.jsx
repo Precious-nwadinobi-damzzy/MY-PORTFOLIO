@@ -1,4 +1,3 @@
-import React from "react";
 import H1Prop from "../LandingPageUI/props/h1Prop";
 import ResumeCompetenceComp from "../Components/resumeCompetenceComp";
 import ResumeToolsComp from "../Components/resumeToolsComp";
@@ -7,14 +6,18 @@ import NavRoutes from "../LandingPageUI/props/navRoutes";
 
 export default function Resume() {
   return (
-    <section id="resume" className="scroll-mt-12 min-w-0 bg-slate-50 py-2 dark:bg-slate-900">
-      <NavRoutes pass="Resume" className="ml-3" />
+    <section id="resume" className="portfolio-section scroll-mt-12 min-w-0">
+      <NavRoutes pass="Resume" />
       <H1Prop pass="Education and practical experience" />
 
-      <div className="grid min-w-0 grid-cols-1 gap-4 px-2 sm:px-4 xl:grid-cols-[minmax(0,1.2fr)_minmax(18rem,0.8fr)]">
-        <ResumeCompetenceComp />
-        <div className="min-w-0 grid md:grid-cols-2 xl:grid-cols-1">
+      <div className="mx-auto grid min-w-0 max-w-6xl grid-cols-1 items-start gap-3 xl:grid-cols-3">
+        <div className="min-w-70 self-start xl:col-span-2">
+          <ResumeCompetenceComp />
+        </div>
+        <div className="min-w-0 self-start">
           <ResumeToolsComp />
+        </div>
+        <div className="min-w-0 self-start xl:col-span-3">
           <ResumeCertificateComp />
         </div>
       </div>
