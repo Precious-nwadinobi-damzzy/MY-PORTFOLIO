@@ -75,7 +75,7 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 md:p-2 text-sm backdrop-blur-md transition-all duration-300 ${isScrolled ? "shadow-[0_4px_6px_-4px_rgba(0,0,0,0.15)]" : "shadow-none"}`}
+      className={`sticky top-0 z-50 flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 sm:p-2 p-0.5 text-sm backdrop-blur-md transition-all duration-300 ${isScrolled ? "shadow-[0_4px_6px_-4px_rgba(0,0,0,0.15)]" : "shadow-none"}`}
     >
       <nav
         aria-label="Main navigation"
