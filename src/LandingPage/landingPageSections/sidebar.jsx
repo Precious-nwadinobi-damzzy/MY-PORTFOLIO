@@ -85,10 +85,10 @@ function ProfileDetails() {
   );
 }
 
-function ProfilePhoto({ compact = false }) {
+function ProfilePhoto({ compact = false, small=false, smallest=false }) {
   return (
     <div
-      className={`shrink-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--secondary)] ${compact ? "aspect-[4/5] w-[5.25rem] sm:w-24" : "aspect-[7/7] w-full"}`}
+      className={`shrink-0 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--secondary)] ${compact ? "aspect-[4/5] w-[5.25rem] sm:w-24" : "aspect-[7/7] w-full"} ${small?"hidden sm:flex":""} ${smallest?"flex sm:hidden":""}`}
     >
       <img
         src="/SnapchatMain.jpg"
@@ -116,12 +116,18 @@ export default function Sidebar({ variant = "desktop" }) {
     return (
       <section
         aria-label="DAMZZY profile and social links"
-        className="mx-auto mb-6 grid w-[calc(100%-2rem)] min-w-0 max-w-[80rem] gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-5 lg:hidden"
+        className="mx-auto mb-6 grid sm:w-[calc(100%-2rem)] min-w-0 max-w-[80rem] gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:p-5 lg:hidden"
       >
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-          <ProfilePhoto compact />
+          <ProfilePhoto compact small/>
+         
           <div className="min-w-0 space-y-2.5">
+           
+              <div className="flex flex-col-reverse sm:flex-row">
+                <ProfilePhoto smallest/>
             <Brand />
+              </div>
+           
             <ProfileDetails />
           </div>
         </div>

@@ -11,7 +11,7 @@ export default function Resume() {
       <H1Prop pass="Education and practical experience" />
 
       <div className="mx-auto grid min-w-0 max-w-6xl grid-cols-1 items-start gap-3 xl:grid-cols-3">
-        <div className="min-w-70 self-start xl:col-span-2">
+        <div className="min-w-0 self-start xl:col-span-2">
           <ResumeCompetenceComp />
         </div>
         <div className="min-w-0 self-start">

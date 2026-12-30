@@ -2,11 +2,10 @@ import HeroComp from "../Components/heroComp";
 import { HiArrowDownOnSquareStack } from "react-icons/hi2";
 import { FaGithub } from "react-icons/fa";
 
-export default function Hero({ onHeroReady }) {
+export default function Hero() {
   return (
     <div id="hero" className="scroll-mt-20">
       <HeroComp
-        onImageLoad={onHeroReady}
         img={"/myHerobg.png"}
         opacity={
           "bg-gradient-to-b from-slate-950/5 via-slate-950/40 to-slate-950/90 sm:bg-gradient-to-r sm:from-slate-950/95 sm:via-slate-950/75 sm:to-transparent"
@@ -14,13 +13,13 @@ export default function Hero({ onHeroReady }) {
       >
         <div className="w-full max-w-xl">
           <p
-            className="mb-4 inline-flex w-fit select-none items-center justify-center rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-xs font-semibold tracking-wide text-white/90 backdrop-blur-sm"
+            className="mb-4 inline-flex w-fit select-none items-center justify-center rounded-full border border-purple-200/50 bg-purple-950/80 px-3 py-1.5 text-xs font-semibold tracking-wide text-white shadow-lg shadow-purple-950/20 backdrop-blur-md"
           >
             Welcome to my creative space
           </p>
           <p className="text-[clamp(1.5rem,6vw,2.25rem)] leading-[1.1] sm:text-3xl">
             I'm{" "}
-            <span className="text-purple-300">
+            <span className="text-purple-300 animate-pulse">
               Precious Nwadinobi Onyinyechi
             </span>
             ,

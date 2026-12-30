@@ -247,7 +247,7 @@ export default function Contact() {
           </Field>
 
           <Button
-            variant="outline"
+            variant="default"
             className="brand-button mx-auto mt-1 w-full sm:w-fit"
             type="submit"
             disabled={isSending}

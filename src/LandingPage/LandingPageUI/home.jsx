@@ -8,11 +8,11 @@ import AboutMe from "../landingPageSections/aboutMe";
 import Contact from "../landingPageSections/contact";
 import Footer from "../landingPageSections/Footer";
 
-export default function Home({ onHeroReady }) {
+export default function Home() {
   return (
     <div className="min-w-0">
       <Header />
-      <Hero onHeroReady={onHeroReady} />
+      <Hero />
       <AboutMe />
       <Portfolio />
       <Resume />

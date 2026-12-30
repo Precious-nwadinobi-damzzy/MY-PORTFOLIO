@@ -121,9 +121,8 @@ html {
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
-}
 
-.surface-card {
+  .surface-card {
   border: 1px solid var(--border);
   border-radius: 1rem;
   background: var(--card);
@@ -139,6 +138,9 @@ html {
 .surface-card-tinted {
   background: var(--secondary);
 }
+}
+
+
 
 .desktop-profile-panel {
   min-height: calc(100vh - 1.5rem);
@@ -363,7 +365,7 @@ html {
   }
   body {
     @apply bg-background text-foreground;
-    min-width: 320px;
+    /* min-width: 320px; */
     line-height: 1.5;
   }
   html {

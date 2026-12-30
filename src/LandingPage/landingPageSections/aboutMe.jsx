@@ -55,7 +55,7 @@ export default function AboutMe() {
             href="https://mail.google.com/mail/?view=cm&fs=1&to=pnwadinobi5%40gmail.com&su=Portfolio%20Inquiry"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex min-h-12 w-full max-w-[17rem] min-w-0 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm font-medium text-[var(--foreground)] transition hover:border-[var(--primary)] hover:bg-[var(--subtle-purple)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+            className="flex flex-wrap min-h-12 w-full max-w-[17rem] min-w-0 items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm font-medium text-[var(--foreground)] transition hover:border-[var(--primary)] hover:bg-[var(--subtle-purple)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
           >
             <MdEmail className="shrink-0 text-lg text-[var(--primary)]" aria-hidden="true" />
             <span className="break-all">pnwadinobi5@gmail.com</span>
@@ -64,7 +64,7 @@ export default function AboutMe() {
           <Popover.Root open={phoneMenuOpen} onOpenChange={setPhoneMenuOpen}>
             <Popover.Trigger
               aria-label="Phone contact options for 09023290491"
-              className="inline-flex min-h-12 w-full max-w-[17rem] items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm font-medium text-[var(--foreground)] transition hover:border-[var(--primary)] hover:bg-[var(--subtle-purple)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              className="inline-flex flex-wrap min-h-12 w-full max-w-[17rem] items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm font-medium text-[var(--foreground)] transition hover:border-[var(--primary)] hover:bg-[var(--subtle-purple)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               <FaPhoneVolume className="text-lg text-[var(--primary)]" aria-hidden="true" />
               <span>09023290491</span>

@@ -75,9 +75,12 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 p-2 text-sm backdrop-blur-md transition-all duration-300 ${isScrolled ? "shadow-[0_4px_6px_-4px_rgba(0,0,0,0.15)]" : "shadow-none"}`}
+      className={`sticky top-0 z-50 flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/90 md:p-2 text-sm backdrop-blur-md transition-all duration-300 ${isScrolled ? "shadow-[0_4px_6px_-4px_rgba(0,0,0,0.15)]" : "shadow-none"}`}
     >
-      <nav aria-label="Main navigation" className="hidden items-center justify-between gap-5 text-sm text-[var(--primary)] md:flex lg:gap-7">
+      <nav
+        aria-label="Main navigation"
+        className="hidden items-center justify-between gap-5 text-sm text-[var(--primary)] md:flex lg:gap-7"
+      >
         {navs.map((e, idx) => (
           <a
             key={idx}
@@ -95,16 +98,20 @@ export default function Header() {
 
       <a
         href="#hero"
-        className="flex md:hidden items-center active:scale-95 active:translate-y-0.5 duration-250 cursor-pointer scroll-mt-20"
+        className="flex min-w-0 md:hidden items-center gap-0.5 active:scale-95 active:translate-y-0.5 duration-250 cursor-pointer scroll-mt-20"
       >
-        <div className="sm:w-10 w-6.5">
-          <img src="DamzzyLogo.png" alt="my-logo" />
-        </div>
+        <img
+          src="DamzzyLogo.png"
+          alt="DAMZZY logo"
+          className="size-7 shrink-0 object-contain"
+        />
 
-        <p className="font-bold font-serif sm:text-lg text-[12px] text-purple-600">DAMZZY</p>
+        <p className="font-bold font-serif tracking-wide sm:text-lg text-[11.5px] text-[var(--primary)]">
+          DAMZZY
+        </p>
       </a>
 
-      <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-6">
+      <div className="ml-auto flex shrink-0 items-center gap-0.5 sm:gap-6">
         <button
           ref={torchButtonRef}
           type="button"
@@ -128,7 +135,12 @@ export default function Header() {
           )}
         </button>
 
-        <a href="#contact" className="brand-button hidden min-h-10 px-4 md:inline-flex ">Let&apos;s Talk</a>
+        <a
+          href="#contact"
+          className="brand-button hidden min-h-10 px-4 md:inline-flex "
+        >
+          Let&apos;s Talk
+        </a>
 
         <MobileNav onMenuOpenChange={setIsMenuOpen} />
       </div>
